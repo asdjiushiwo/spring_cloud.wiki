@@ -11,6 +11,13 @@ sh startup.sh -m standalone 启动Nacos（非集群）
 
 ![11](http://blog.didispace.com/images/pasted-138.png)
 
+
+
+
+
+
+
+
 账号密码默认：NACOS
 
 ## 服务提供者
