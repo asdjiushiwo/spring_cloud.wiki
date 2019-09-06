@@ -83,6 +83,5 @@ spring:
 启动之后到NACOS管理页面的服务管理--服务列表下已经有一个服务在注册中心中。  
 这里会显示当前注册的所有服务，以及每个服务的集群数目、实例数、健康实例数。点击详情，我们还能看到每个服务具体的实例信息  
 
-<img src="https://img-blog.csdnimg.cn/20190601010100848.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9mb3JlenAuYmxvZy5jc2RuLm5ldA==,size_16,color_FFFFFF,t_70
-" width = "300" height = "120" />  
+<img src="https://img-blog.csdnimg.cn/20190601010100848.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9mb3JlenAuYmxvZy5jc2RuLm5ldA==,size_16,color_FFFFFF,t_70" />  
 
