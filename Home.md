@@ -2,8 +2,8 @@
 ## 1.安装Nacos
 下载地址：https://github.com/alibaba/nacos/releases
 
-下载完成之后，解压。根据不同平台，执行不同命令，启动单机版Nacos服务之前可能你还需要配置一些...
-```
+下载完成之后，解压。根据不同平台，执行不同命令，启动单机版Nacos服务之前可能你还需要配置一些...  
 目录config下nacos-mysql.sql 在mysql执行，在application.properties添加db.url，db.url.0等等一些配置链接数据库。  
-sh startup.sh -m standalone 启动Nacos（非集群）
+```
+sh startup.sh -m standalone 启动Nacos（非集群） 
 ```
