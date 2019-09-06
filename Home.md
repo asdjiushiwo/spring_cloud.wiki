@@ -9,7 +9,7 @@ sh startup.sh -m standalone 启动Nacos（非集群）
 ```
 启动完成之后，访问：http://127.0.0.1:8848/nacos/，可以进入Nacos的服务管理页面，具体如下:
 
-<img src="http://blog.didispace.com/images/pasted-138.png" width = "300" height = "120" />  
+<img src="https://img-blog.csdnimg.cn/20190601010037271.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9mb3JlenAuYmxvZy5jc2RuLm5ldA==,size_16,color_FFFFFF,t_70" />  
 
 
 
@@ -84,4 +84,20 @@ spring:
 这里会显示当前注册的所有服务，以及每个服务的集群数目、实例数、健康实例数。点击详情，我们还能看到每个服务具体的实例信息  
 
 <img src="https://img-blog.csdnimg.cn/20190601010100848.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9mb3JlenAuYmxvZy5jc2RuLm5ldA==,size_16,color_FFFFFF,t_70" />  
+
+### 第四步：服务调用 
+nacos作为服务注册和发现组件时，在进行服务消费，可以选择RestTemplate和Feign等方式。这和使用Eureka和Consul作为服务注册和发现的组件是一样的，没有什么区别。这是因为spring-cloud-starter-alibaba-nacos-discovery依赖实现了Spring Cloud服务注册和发现的相关接口，可以和其他服务注册发现组件无缝切换。 
+
+```
+ @GetMapping("/test")
+        public String test() {
+            // 通过spring cloud common中的负载均衡接口选取服务提供节点实现接口调用
+            ServiceInstance serviceInstance = loadBalancerClient.choose("alibaba-nacos-discovery-server");
+            String url = serviceInstance.getUri() + "/hello?name=" + "didi";
+            RestTemplate restTemplate = new RestTemplate();
+            String result = restTemplate.getForObject(url, String.class);
+         //url:http://nacos的服务名/接口路径/请求参数
+            return "Invoke : " + url + ", return : " + result;
+        }
+```
 
