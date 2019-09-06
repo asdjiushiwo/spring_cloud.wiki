@@ -7,5 +7,11 @@
 ```
 sh startup.sh -m standalone 启动Nacos（非集群） 
 ```
-启动完成之后，访问：http://127.0.0.1:8848/nacos/，可以进入Nacos的服务管理页面，具体如下
-![](http://blog.didispace.com/images/pasted-138.png)
+启动完成之后，访问：http://127.0.0.1:8848/nacos/，可以进入Nacos的服务管理页面，具体如下:
+
+![11](http://blog.didispace.com/images/pasted-138.png)
+
+账号密码默认：NACOS
+
+## 服务提供者
+### 第一步：创建一个Spring Boot应用，
